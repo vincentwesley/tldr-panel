@@ -7,3 +7,15 @@ Rules:
 - If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+
+## Progress notes (every session)
+
+Before a session ends, update `docs/next-session.md`. Both of Vin's Claude accounts start from it, and his project tracker is synced from it each day. Keep a `## Status` section at the top of that file with these five lines, current and short:
+
+- Status: one of Next, Planning, Building, In review, Shipped, Paused
+- Updated: the date (YYYY-MM-DD)
+- This session: what changed
+- Next step: the single next thing to do
+- Waiting on Vin: anything only Vin can do, or "nothing"
+
+Commit it with the session's work. Skip this only when the session changed nothing.
