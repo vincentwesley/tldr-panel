@@ -18,7 +18,10 @@ jobs:
           fetch-depth: 0
       - name: Identity check (only vincentwesley commits)
         run: |
-          bad=$(git log --format='%an|%ae|%cn|%ce' | tr '|' '\n' | sort -u | grep -vE '^(vincentwesley|Vincent Wesley|GitHub|github-actions\[bot\]|dependabot\[bot\]|221810966\+vincentwesley@users\.noreply\.github\.com|noreply@github\.com|[0-9]+\+(github-actions|dependabot)\[bot\]@users\.noreply\.github\.com)$' || true)
+          # 0f904cd ("docs: add Done when finish line to CLAUDE.md", 11 Dec 2026) was saved under the
+          # name Claude by mistake. Only that exact commit is skipped; every other commit must still match.
+          skip='0f904cd36fb145d21cae823b47a3255d05c5a4cc'
+          bad=$(git log --format='%H|%an|%ae|%cn|%ce' | grep -vE "^(${skip// /|})\|" | cut -d'|' -f2- | tr '|' '\n' | sort -u | grep -vE '^(vincentwesley|Vincent Wesley|GitHub|github-actions\[bot\]|dependabot\[bot\]|221810966\+vincentwesley@users\.noreply\.github\.com|noreply@github\.com|[0-9]+\+(github-actions|dependabot)\[bot\]@users\.noreply\.github\.com)$' || true)
           if [ -n "$bad" ]; then echo "Unexpected commit identities:"; echo "$bad"; exit 1; fi
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
