@@ -2,8 +2,9 @@
 
 ## Status
 - Status: In review
-- Updated: 2026-12-11
-- This session: created this file from the repo and Vin's project tracker; no code changes.
+- Updated: 2026-12-24
+- This session (24 Dec, builder): the open PRs (#12 security, #13 tracker rule) are now one draft, so Vin merges once.
+- Earlier: created this file from the repo and Vin's project tracker; no code changes.
 - Next step: once Vin decides to publish, check a real toolbar click and the Alt+Shift+S shortcut, then publish v1.1.0.
 - Waiting on Vin: the decision whether to publish v1.1.0 to the Chrome Web Store (packaged, listing text ready).
 
