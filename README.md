@@ -1,6 +1,8 @@
 # TL;DR Panel
 
 **Summarize the page you're reading in one click, privately, using Chrome's built-in on-device AI.**
+**Live:** not on the Chrome Web Store yet; load it from this repository (see Develop below) · **Stage:** finished, publishing is Vin's call
+
 Needs desktop Chrome 138+. Summarizes the whole page or just the text you select, in English, Spanish, Japanese, French or German.
 
 TL;DR Panel is a Chrome extension that summarizes the web page you are reading using Chrome's
